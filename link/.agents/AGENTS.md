@@ -1,0 +1,6 @@
+## Session artifacts and investigation history
+
+- Do not use `/tmp` to store task artifacts, including test scripts, logs, command output, worker reports, analysis results, or intermediate files. Create them directly under the repository's `session/` directory from the start. When a tool supports a temporary-directory setting, point it to a directory under the current session instead of `/tmp`.
+- Organize work in execution order using numbered, descriptive directories such as `session/001-baseline-measurement/` and `session/002-disable-aggregation/`. Keep scripts, logs, and results in clearly named subdirectories of each step. Record repeated runs in execution order as well.
+- Maintain an index explaining what was done, in what order, under which conditions, and with what outcome. Distinguish planned work, canceled runs, controller failures, and completed measurements. Check existing records before repeating an investigation; record the reason and changed conditions when a repeat is necessary.
+- Preserve the scripts and evidence needed to reproduce and review each result. Keep credentials and private keys out of session artifacts, and exclude sensitive raw logs and large generated artifacts from Git as appropriate.

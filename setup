@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 LINK_DIR="$SCRIPT_DIR/link"
 
-all_files=$(find "$LINK_DIR" -type f)
+all_files=$(find "$LINK_DIR" -type f -o -type l)
 for file in $all_files; do
     relative_path=${file#"$LINK_DIR"/}
     dest="$HOME/$relative_path"
